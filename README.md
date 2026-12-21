@@ -8,9 +8,9 @@ desktop built entirely from the [Noctalia](https://github.com/noctalia-dev) stac
 
 | Component | What it is | Source |
 |---|---|---|
-| [Umbriel](https://github.com/noctalia-dev/umbriel) | Wayland compositor (scrolling, dwindle, master layouts) |
+| [Umbriel](https://github.com/noctalia-dev/umbriel) | Wayland compositor (scrolling, dwindle, master layouts) | `extra/umbriel` |
 | [Noctalia](https://github.com/noctalia-dev/noctalia) | Desktop shell – bar, launcher, control centre, notifications | `extra/noctalia` |
-| [Luciole](https://github.com/noctalia-dev/luciole) | File manager |
+| [Luciole](https://github.com/noctalia-dev/luciole) | File manager | `extra/luciole` |
 | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) | Login screen for greetd | `extra/noctalia-greeter` |
 
 ## Requirements
