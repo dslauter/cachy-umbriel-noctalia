@@ -95,6 +95,7 @@ ok "Base packages installed"
 # ---------------------------------------------------------------------------
 step "Step 4: Installing Noctalia shell and enabling polkit"
 sudo pacman -S --needed --noconfirm noctalia
+mkdir ~/.config/noctalia
 echo -e '[shell] \npolkit_agent = true' >> ~/.config/noctalia/config.toml
 ok "Noctalia installed"
 
