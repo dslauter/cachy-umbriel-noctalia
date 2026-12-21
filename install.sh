@@ -16,13 +16,14 @@ set -Eeuo pipefail
 # ---------------------------------------------------------------------------
 # Settings you may want to change
 # ---------------------------------------------------------------------------
-TERMINAL_PKG="alacritty"      # Preinstalled by CachyOS; bound to Super+Return
+TERMINAL_PKG="kitty"      # Preinstalled by CachyOS; bound to Super+Return
 # Fonts, PipeWire, polkit, accountsservice, git and alacritty already come with
 # every CachyOS install (cachyos-calamares netinstall "Base-devel + Common").
 # These are the bits the no-desktop install does NOT include:
 EXTRA_PKGS=(
   xdg-desktop-portal xdg-desktop-portal-gtk   # file pickers, screen sharing
-  xorg-xwayland                               # run X11 apps
+  xorg-xwayland # run X11 apps
+  kitty #terminal
 )
 ENABLE_GREETER=true           # set to false to keep booting into the TTY
 
@@ -137,7 +138,6 @@ autostart = ["noctalia"]
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
-default_size = [1020, 900]
 
 # Blur behind Noctalia's bar, panels, dock, notifications and OSD
 [[layer_rule]]
