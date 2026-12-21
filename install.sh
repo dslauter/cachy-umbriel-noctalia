@@ -134,10 +134,11 @@ cat > "$UCONF/noctalia.toml" <<'EOF'
 [general]
 autostart = ["noctalia"]
 
-# Float Noctalia's settings window
-[[window_rule]]
-match.app_id = "^dev.noctalia.Noctalia$"
-default_floating = true
+# Turn on stacking windows
+[layout] = "stacking"
+
+[appearance.title_bar]
+mode = "on"
 
 # Blur behind Noctalia's bar, panels, dock, notifications and OSD
 [[layer_rule]]
