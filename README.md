@@ -68,7 +68,7 @@ Edit the settings block at the top of `install.sh`:
 
 ## After installing
 
-To make the login screen match your desktop theme, open Noctalia → Settings → Security → Noctalia Greeter and choose
+To make the login screen match your desktop theme, open Noctalia → Settings → Lock SCreen → Noctalia Greeter and choose
 **Sync Now**.
 
 ## Troubleshooting
