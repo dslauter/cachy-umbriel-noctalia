@@ -8,9 +8,9 @@ desktop built entirely from the [Noctalia](https://github.com/noctalia-dev) stac
 
 | Component | What it is | Source |
 |---|---|---|
-| [Umbriel](https://github.com/noctalia-dev/umbriel) | Wayland compositor (scrolling, dwindle, master layouts) | AUR `umbriel-git` |
+| [Umbriel](https://github.com/noctalia-dev/umbriel) | Wayland compositor (scrolling, dwindle, master layouts) |
 | [Noctalia](https://github.com/noctalia-dev/noctalia) | Desktop shell – bar, launcher, control centre, notifications | `extra/noctalia` |
-| [Luciole](https://github.com/noctalia-dev/luciole) | File manager | AUR `luciole-git` |
+| [Luciole](https://github.com/noctalia-dev/luciole) | File manager |
 | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) | Login screen for greetd | `extra/noctalia-greeter` |
 
 ## Requirements
@@ -24,7 +24,7 @@ desktop built entirely from the [Noctalia](https://github.com/noctalia-dev) stac
 Log in at the TTY as your normal user (not root) and run:
 
 ```sh
-curl -LO https://raw.githubusercontent.com/lmaule/cachy-umbriel-noctalia/main/install.sh
+curl -LO https://raw.githubusercontent.com/dslauter/cachy-umbriel-noctalia/main/install.sh
 bash install.sh
 ```
 
@@ -34,7 +34,7 @@ yes/no questions. The whole run is logged to `~/noctalia-install-<date>.log`.
 Or clone the whole repo (git is preinstalled on CachyOS):
 
 ```sh
-git clone https://github.com/lmaule/cachy-umbriel-noctalia.git
+git clone https://github.com/dslauter/cachy-umbriel-noctalia.git
 cd cachy-umbriel-noctalia
 ./install.sh
 ```
@@ -44,30 +44,16 @@ cd cachy-umbriel-noctalia
 0. **Pre-flight**: refuses to run as root, checks for CachyOS/Arch and internet, caches your sudo password
 1. **Updates** the system (`pacman -Syu`)
 2. **Installs** `base-devel`, XDG portals and Xwayland (everything else already ships with CachyOS)
-3. **Sets up an AUR helper**: uses paru or yay if one is installed, otherwise installs paru
-4. **Installs Noctalia** from the official repos
-5. **Builds Umbriel and Luciole** from the AUR
-6. **Configures Umbriel** in `~/.config/umbriel/`:
+3. **Installs Noctalia, Umbriel, and Luciole** from the official repos
+4. **Configures Umbriel** in `~/.config/umbriel/`:
    - `base.toml` is a copy of Umbriel's example config
-   - `noctalia.toml` autostarts Noctalia and adds its keybinds, window rules and blur
+   - `noctalia.toml` autostarts Noctalia and window rules and blur
    - `config.toml` loads both. Put your own changes at the bottom, where they override everything else
-7. **Installs greetd and Noctalia Greeter**, pre-selects your user and the Umbriel session, and enables greetd
-8. **Offers to reboot**
+5. **Installs greetd and Noctalia Greeter**, pre-selects your user and the Umbriel session, and enables greetd
+6. **Offers to reboot**
 
 The script is safe to re-run: packages use `--needed` and existing configs are
 backed up (`*.bak.<timestamp>`) instead of being overwritten.
-
-## Default keybinds
-
-| Keys | Action |
-|---|---|
-| `Super` + `Return` | Terminal (alacritty) |
-| `Super` + `Space` | Launcher |
-| `Super` + `S` | Control centre |
-| `Super` + `E` | Luciole |
-| `Super` + `,` | Noctalia settings |
-| `Alt` + `Tab` | Window switcher |
-| `Super` + `Shift` + `A` | Screenshot + annotate |
 
 ## Customising
 
@@ -77,16 +63,6 @@ Edit the settings block at the top of `install.sh`:
 - `EXTRA_PKGS`: extra packages installed in step 2
 - `ENABLE_GREETER`: set to `false` to keep booting into the TTY (then start the desktop with `start-umbriel`)
 
-## Updating
-
-Umbriel and Luciole are `-git` packages, so update them along with the rest of the system using your AUR helper:
-
-```sh
-paru -Syu
-```
-
-Re-running `install.sh` is also safe. It refreshes `~/.config/umbriel/noctalia.toml` but leaves `base.toml`
-and your own `config.toml` untouched.
 
 ## After installing
 

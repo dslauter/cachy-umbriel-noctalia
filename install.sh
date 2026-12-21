@@ -64,7 +64,7 @@ fi
 ok "Internet is reachable"
 
 echo
-echo "This will install: umbriel-git, noctalia, luciole-git, noctalia-greeter (+ greetd)"
+echo "This will install: umbriel, noctalia, luciole, noctalia-greeter (+ greetd)"
 echo "Log file: $LOG"
 read -rp "Continue? [Y/n] " reply
 [[ "${reply:-Y}" =~ ^[Yy]$ ]] || exit 0
@@ -90,29 +90,6 @@ sudo pacman -S --needed --noconfirm base-devel "${EXTRA_PKGS[@]}"
 ok "Base packages installed"
 
 # ---------------------------------------------------------------------------
-# Step 3 – AUR helper (paru preferred, yay accepted)
-# ---------------------------------------------------------------------------
-step "Step 3: Making sure an AUR helper is available"
-if command -v paru >/dev/null; then
-  AUR=(paru -S --needed --noconfirm --skipreview)
-elif command -v yay >/dev/null; then
-  AUR=(yay -S --needed --noconfirm --answerdiff None --answerclean None)
-else
-  # CachyOS ships paru in its own repo; fall back to building from the AUR.
-  if sudo pacman -S --needed --noconfirm paru; then
-    ok "Installed paru from the CachyOS repo"
-  else
-    warn "paru not in repos – building paru-bin from the AUR"
-    tmp=$(mktemp -d)
-    git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
-    (cd "$tmp/paru-bin" && makepkg -si --noconfirm)
-    rm -rf "$tmp"
-  fi
-  AUR=(paru -S --needed --noconfirm --skipreview)
-fi
-ok "Using ${AUR[0]}"
-
-# ---------------------------------------------------------------------------
 # Step 4 – Noctalia (repo package)
 # ---------------------------------------------------------------------------
 step "Step 4: Installing Noctalia shell"
@@ -120,11 +97,10 @@ sudo pacman -S --needed --noconfirm noctalia
 ok "Noctalia installed"
 
 # ---------------------------------------------------------------------------
-# Step 5 – Umbriel and Luciole (AUR, built from source – takes a while)
+# Step 5 – Umbriel and Luciole
 # ---------------------------------------------------------------------------
-step "Step 5: Building Umbriel and Luciole from the AUR (this can take several minutes)"
-"${AUR[@]}" umbriel-git luciole-git
-command -v umbriel >/dev/null || die "umbriel binary not found after install."
+step "Step 5: Installing Umbriel and Luciole"
+sudo pacman -S --needed --noconfirm umbriel luciole
 ok "Umbriel and Luciole installed"
 
 # ---------------------------------------------------------------------------
@@ -156,21 +132,6 @@ cat > "$UCONF/noctalia.toml" <<'EOF'
 
 [general]
 autostart = ["noctalia"]
-
-[keybinds]
-"Mod+Return"            = "spawn @TERMINAL@"
-"Mod+Space"           = "spawn noctalia msg panel-toggle launcher"
-"Mod+S"                 = "spawn noctalia msg panel-toggle control-center"
-"Mod+Comma"             = "spawn noctalia msg settings-toggle"
-"Alt+Tab"               = "spawn noctalia msg window-switcher hold"
-"Alt+Shift+Tab"         = "spawn noctalia msg window-switcher hold reverse"
-"Mod+Shift+A"           = "spawn noctalia msg screenshot-annotate"
-"Mod+E"                 = "spawn luciole"
-"XF86AudioRaiseVolume"  = "spawn noctalia msg volume-up"
-"XF86AudioLowerVolume"  = "spawn noctalia msg volume-down"
-"XF86AudioMute"         = "spawn noctalia msg volume-mute"
-"XF86MonBrightnessUp"   = "spawn noctalia msg brightness-up"
-"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
 
 # Float Noctalia's settings window
 [[window_rule]]
@@ -292,9 +253,6 @@ cat <<EOF
               /etc/greetd/config.toml
   Log:        $LOG
 
-  Keys:  Super+Return  terminal ($TERMINAL_PKG)
-         Super+Space   launcher        Super+S      control centre
-         Super+E       Luciole         Super+,      Noctalia settings
 
   Tip: once logged in, Noctalia → Settings → Security → Noctalia Greeter
        → "Sync Now" makes the login screen match your desktop theme.
