@@ -44,13 +44,15 @@ cd cachy-umbriel-noctalia
 0. **Pre-flight**: refuses to run as root, checks for CachyOS/Arch and internet, caches your sudo password
 1. **Updates** the system (`pacman -Syu`)
 2. **Installs** `base-devel`, XDG portals and Xwayland (everything else already ships with CachyOS)
-3. **Installs Noctalia, Umbriel, and Luciole** from the official repos
+3. **Installs Noctalia, Noctalia Greeter, Umbriel, and Luciole** from the official repos
 4. **Configures Umbriel** in `~/.config/umbriel/`:
+   - Stacking by Default
    - `base.toml` is a copy of Umbriel's example config
    - `noctalia.toml` autostarts Noctalia and window rules and blur
    - `config.toml` loads both. Put your own changes at the bottom, where they override everything else
-5. **Installs greetd and Noctalia Greeter**, pre-selects your user and the Umbriel session, and enables greetd
-6. **Offers to reboot**
+5. Enables Noctalia's Polkit so authentication prompts i.e. CachyOS Package installer works. `~/.config/noctalia/config.toml`
+6. **Installs greetd and Noctalia Greeter**, pre-selects your user and the Umbriel session, and enables greetd
+7. **Offers to reboot**
 
 The script is safe to re-run: packages use `--needed` and existing configs are
 backed up (`*.bak.<timestamp>`) instead of being overwritten.
