@@ -137,7 +137,8 @@ cat > "$UCONF/noctalia.toml" <<'EOF'
 autostart = ["noctalia"]
 
 # Turn on stacking windows
-[layout] = "stacking"
+[layout]
+mode = "stacking"
 
 [appearance.title_bar]
 mode = "on"
